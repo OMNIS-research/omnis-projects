@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\allowdisplaybreaks
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ImA}{\operatorname{Im}}
+\newcommand{\K}{\mathrm{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\QF}{\mathfrak q}
+\newcommand{\Hq}{\mathcal H_q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\qc}{q_{\mathrm c}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+
+\title{\bfseries A Conditional Spectral Theorem for Scalar Perturbations\\of a Five-Dimensional Rindler Brane}
+\author{Technical research manuscript draft\\[2pt]\small Author details to be completed by the research team}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Research-status notice.} This is a mathematical preprint-style draft, not a peer-reviewed paper and not a claim of established novelty. The spectral theorem in Sections 5--7 is proved for the scalar master boundary-value problem stated in Section 4. The physical conclusion for the original five-dimensional model is conditional on an independent, line-by-line verification that the complete linearized Einstein--brane-scalar equations reduce to that master problem with the stated boundary condition. A derivation of the covariant quadratic action and its physical symplectic norm is also outstanding; consequently, this manuscript does not claim that the full theory is ghost-free.
+\end{minipage}}
+\end{center}
+
+\begin{abstract}
+We study the scalar perturbation problem associated with a $Z_2$-symmetric thin brane in a five-dimensional flat bulk written in Rindler coordinates,
+\[
+ ds^2=-(1+k|w|)^2dt^2+d\bm{x}^2+dw^2,\qquad k>0,
+\]
+supported by a canonical brane scalar with a timelike background gradient. For a nonzero brane wave number $q$, the proposed coupled scalar reduction is a bulk Sturm--Liouville equation together with an eigenvalue-dependent boundary condition. We recast this boundary problem as a self-adjoint operator on a Hilbert space augmented by one boundary degree of freedom. Its quadratic form has a negative direction if and only if a $2\times2$ boundary matrix has negative determinant. The determinant changes sign exactly once. The critical wave number is the unique positive solution above $k$ of
+\[
+ (x^2-1)\frac{K_1(x)}{K_0(x)}=\frac{2x}{3},\qquad x=\frac{q}{k},
+\]
+with numerical value $q_{\mathrm c}/k=1.278280664317527588249\ldots$. Thus, conditional on the stated bulk and junction reduction, there is exactly one negative eigenvalue $\omega^2<0$ for every $0<q<q_{\mathrm c}$, a marginal zero mode at $q=q_{\mathrm c}$, and no negative eigenvalue for $q>q_{\mathrm c}$. The proof is analytic apart from the final numerical evaluation of the unique root. The exceptional homogeneous sector $q=0$, the covariant ghost test, nonlinear evolution, and novelty relative to the complete literature remain outside the theorem.
+\end{abstract}
+
+\noindent\textbf{Keywords:} braneworld perturbations; Rindler geometry; Israel junction conditions; scalar instability; Sturm--Liouville theory; modified Bessel functions.
+
+\section{Scope and principal result}
+
+The background considered here is locally flat on either side of a thin shell, but the shell is accelerated relative to inertial coordinates of the covering Minkowski space. Bulk null curves can connect brane events faster, in brane coordinate time, than null curves constrained to the induced brane metric. Such bulk shortcuts are a known feature of braneworld causal structures; they are not the novelty claim of this manuscript. Early examples and analyses include \cite{ChungFreese2000,Ishihara2001,CaldwellLanglois2001}.
+
+The question addressed here is narrower: does the coupled scalar sector of the specified shell possess a long-wavelength linear instability? The candidate reduction produces a radial master field $u(w)$ with a boundary condition depending on the spectral parameter $E=\omega^2$. That spectral-parameter dependence is important. Treating the brane as a probe, or imposing a tensor-sector Neumann condition on the scalar field, does not give the same problem.
+
+The main mathematical contribution is a proof of the following conditional statement.
+
+\begin{theorem}[Scalar spectral instability, conditional on the master reduction]
+Fix $k>0$ and $q>0$. Suppose the complete scalar perturbation equations of the brane model reduce to the boundary-value problem
+\begin{align}
+ -(N u')'+q^2Nu&=E\frac{u}{N},\qquad N(w)=1+kw,\quad w\geq0, \label{eq:masterSL}\\
+ (E-q^2+k^2)u'(0)&=\frac{2kq^2}{3}u(0), \label{eq:masterBC}
+\end{align}
+with the normalizable condition at $w\to\infty$. Then the associated self-adjoint problem has exactly one negative eigenvalue if $0<q<q_{\mathrm c}$, exactly one zero eigenvalue and no negative eigenvalues if $q=q_{\mathrm c}$, and no negative eigenvalues if $q>q_{\mathrm c}$. Here $q_{\mathrm c}=kx_{\mathrm c}$, where $x_{\mathrm c}$ is the unique solution in $(1,\infty)$ of
+\begin{equation}
+ (x^2-1)\frac{K_1(x)}{K_0(x)}=\frac{2x}{3}. \label{eq:critical}
+\end{equation}
+Numerically, $x_{\mathrm c}=1.27828066431752758824906639077979\ldots$.
+\end{theorem}
+
+The phrase ``conditional on the master reduction'' is deliberate. The operator-theoretic proof below is complete for \cref{eq:masterSL} and \cref{eq:masterBC}. The physical theorem for the covariant brane model additionally requires an independent check of the scalar gauge fixing, all bulk constraints, all linearized Israel equations, and the brane scalar equation. We show the reduction used in the project in Section 4 and identify the checks that still require independent verification.
+
+\section{Background geometry and brane source}
+
+\subsection{Metric, conventions, and junction condition}
+
+We use signature $(-++++)$, units $c=\hbar=1$, and
+\begin{equation}
+ ds^2=-N(w)^2dt^2+\delta_{ij}dx^idx^j+dw^2,
+ \qquad N(w)=1+k|w|,\qquad k>0. \label{eq:background}
+\end{equation}
+The brane is at $w=0$. On each open side, $N$ is linear in $w$ and the five-dimensional Riemann tensor vanishes. Curvature is distributional at the shell. We define the one-sided extrinsic curvature by $K_{\mu\nu}=\frac12\partial_w\gamma_{\mu\nu}$ on the $w>0$ side and use the $Z_2$ jump convention $[K_{\mu\nu}]=2K^+_{\mu\nu}$. The trace-reversed Israel equation is
+\begin{equation}
+ [K_{\mu\nu}]=-\kappa_5^2\left(S_{\mu\nu}-\frac13\gamma_{\mu\nu}S\right). \label{eq:israel}
+\end{equation}
+
+The induced brane metric is Minkowski. For the background, $K^+_{tt}=-k$ and $K^+_{ij}=0$. Equation \eqref{eq:israel} is satisfied by
+\begin{equation}
+ \bar S_{\mu\nu}=\operatorname{diag}(0,p,p,p),\qquad p=\frac{2k}{\kappa_5^2},\qquad \bar S=3p. \label{eq:surface}
+\end{equation}
+
+\subsection{Canonical scalar realization}
+
+A brane scalar with action
+\begin{equation}
+ S_\phi=\int_{w=0}\dd^4x\sqrt{-\gamma}\left[-\frac12\gamma^{\mu\nu}\partial_\mu\phi\partial_\nu\phi-V\right],
+ \qquad \bar\phi=\sqrt p\,t,\qquad V=-\frac p2, \label{eq:braneaction}
+\end{equation}
+reproduces \cref{eq:surface}. In particular, the background energy density is $\rho=0$ and the isotropic pressure is $p>0$. The source violates the dominant energy condition ($\rho<p$), while this observation alone does not determine the perturbative stability. The background breaks four-dimensional Lorentz invariance through its timelike scalar gradient.
+
+\section{Scalar perturbation reduction}
+
+\subsection{Mode decomposition and gauge}
+
+Take a Fourier mode proportional to $e^{-i\omega t+iqx}$ with $q>0$, choosing the spatial wave vector along $x$. Let $\Phi,B,S,C,V,D_1,D_2$ denote scalar metric amplitudes on the $w>0$ side, with the convention
+\begin{align}
+ ds^2={}&-N^2(1+2\Phi)dt^2+2B\,dt\,dw+2S\,dt\,dx+(1+2C)dw^2\nonumber\\
+ &+2V\,dw\,dx+(1+2D_1)dx^2+(1+2D_2)(dy^2+dz^2). \label{eq:pertmetric}
+\end{align}
+For $q>0$, the transverse scalar amplitude $D_2$ is invariant under scalar-type infinitesimal coordinate transformations: the background transverse metric is independent of $w$, and the longitudinal spatial gauge generator has no $y$ or $z$ component. We denote this gauge-invariant amplitude by $D$. In the gauge used for the reduction, $D_1=D_2=D$, $S=0$, and $C=0$. The remaining amplitudes are $\Phi,B,V$.
+
+\subsection{Vacuum bulk equations}
+
+The bulk is vacuum away from the shell, so $\delta R_{AB}=0$. In the stated gauge, a convenient independent subset of the Fourier-space equations is
+\begin{align}
+ 3D''-2q^2D-iqV'&=0, \label{eq:bulk1}\\
+ (NV)'&=iqN(D+\Phi), \label{eq:bulk2}\\
+ -N^2q^2(\Phi+2D)-iNkqV+3NkD'+3\omega^2D&=0. \label{eq:bulk3}
+\end{align}
+Eliminating $\Phi$ and $V$ gives
+\begin{equation}
+ D''+\frac{k}{N}D'+\left(\frac{\omega^2}{N^2}-q^2\right)D=0. \label{eq:bulkD}
+\end{equation}
+Equivalently, with $E=\omega^2$ and $u=D$,
+\begin{equation}
+ -(Nu')'+q^2Nu=E\frac{u}{N}. \label{eq:SLagain}
+\end{equation}
+The derivation of \cref{eq:bulkD} from the full set of components of $\delta R_{AB}=0$ must be checked as a complete tensor calculation before journal submission; \cref{eq:bulk1,eq:bulk2,eq:bulk3} are the explicit reduction identities on which the subsequent theorem depends.
+
+\subsection{Decaying bulk solution}
+
+For $q>0$, introduce $y=k^{-1}\ln N$, so $N=e^{ky}$ and $y\in[0,\infty)$. Equation \eqref{eq:bulkD} becomes
+\begin{equation}
+ -\frac{\dd^2u}{\dd y^2}+q^2e^{2ky}u=Eu. \label{eq:schro}
+\end{equation}
+The potential tends to $+\infty$ as $y\to\infty$. The normalizable solution is
+\begin{equation}
+ u(w)=u_0\,\frac{K_{i\omega/k}\!\left(\frac qkN(w)\right)}{K_{i\omega/k}\!\left(\frac qk\right)},\qquad u_0=u(0), \label{eq:Besselsol}
+\end{equation}
+provided the denominator is nonzero; at its zeros one uses the equivalent unnormalized solution and the non-ratio form of the boundary condition. Here $K_\nu$ is the modified Bessel function of the second kind. The logarithmic derivative at the brane is
+\begin{equation}
+ R(\omega,q):=\frac{u'(0)}{u(0)}=q\,\frac{K'_{i\omega/k}(q/k)}{K_{i\omega/k}(q/k)}, \label{eq:Rdef}
+\end{equation}
+where the prime on $K_\nu$ means derivative with respect to its argument.
+
+\subsection{Linearized brane stress and junction equations}
+
+Write $a=\sqrt p$ and $\delta\phi=a\chi$. On the brane, in the gauge of \cref{eq:pertmetric}, the first-order stress perturbations are
+\begin{align}
+ \delta S_{tt}&=p(\dot\chi-\Phi),&
+ \delta S_{ti}&=p\,\partial_i\chi,\\
+ \delta S_{ij}&=p(2D-\Phi+\dot\chi)\delta_{ij},&
+ \delta S&=2p(\dot\chi-\Phi). \label{eq:stresspert}
+\end{align}
+With the normal orientation and $Z_2$ convention specified in Section 2, the spatial-traceless and mixed Israel equations give
+\begin{equation}
+ V(0)=0,\qquad B(0)=2k\chi,\qquad D'(0)=\frac{k}{3}\bigl(\Phi(0)+i\omega\chi\bigr). \label{eq:junceqs}
+\end{equation}
+The remaining bulk constraint equations, evaluated at $w=0$, give
+\begin{align}
+ \Phi(0)&=\frac{(3\omega^2-2q^2)D_0+3kD'_0}{q^2}, \label{eq:constraintPhi}\\
+ 3i\omega\bigl(D'_0-kD_0\bigr)+kq^2\chi&=0. \label{eq:constraintChi}
+\end{align}
+Eliminating $\Phi(0)$ and $\chi$ from \cref{eq:junceqs,eq:constraintPhi,eq:constraintChi} yields
+\begin{equation}
+ 3D'_0(\omega^2-q^2+k^2)-2kq^2D_0=0. \label{eq:boundaryF}
+\end{equation}
+For $D_0\ne0$, this is the advertised eigenvalue equation
+\begin{equation}
+ F(\omega,q):=3R(\omega,q)(\omega^2-q^2+k^2)-2kq^2=0. \label{eq:F}
+\end{equation}
+Equation \eqref{eq:boundaryF}, rather than the ratio form \eqref{eq:F}, is the fundamental boundary condition and remains meaningful if a Bessel denominator vanishes.
+
+\begin{remark}[Redundancy checks required]
+A complete reduction must verify that the remaining $tt$ Israel equation and the brane scalar Euler--Lagrange equation are consequences of \cref{eq:bulk1,eq:bulk2,eq:bulk3,eq:junceqs,eq:constraintPhi,eq:constraintChi}. The project calculation reports residuals proportional to $F$, but those identities should be re-derived directly from the covariant action before they are treated as established. The critical-mode theorem below does not rely on simply dropping these equations; it relies on the assumption that the displayed set is a complete independent reduction.
+\end{remark}
+
+\section{Self-adjoint formulation with a boundary degree of freedom}
+
+The eigenvalue-dependent boundary condition \eqref{eq:boundaryF} can be linearized by adjoining one complex boundary amplitude. Define
+\begin{equation}
+ a_q:=\sqrt{\frac{2k}{3}}\,q,\qquad \beta_q:=q^2-k^2. \label{eq:abeta}
+\end{equation}
+Consider the Hilbert space
+\begin{equation}
+ \Hq=L^2\!\left([0,\infty),\frac{\dd w}{N(w)}\right)\oplus\CC,
+ \qquad \langle (u,\eta),(v,\zeta)\rangle
+ =\int_0^\infty\frac{u^*v}{N}\,\dd w+\eta^*\zeta. \label{eq:Hilbert}
+\end{equation}
+On the form domain
+\begin{equation}
+ \mathcal Q_q=\left\{u:\int_0^\infty\frac{|u|^2}{N}\dd w<\infty,\;\int_0^\infty N\bigl(|u'|^2+q^2|u|^2\bigr)\dd w<\infty\right\}\oplus\CC,
+\end{equation}
+define the real quadratic form
+\begin{equation}
+ \QF_q[u,\eta]=\int_0^\infty N\bigl(|u'|^2+q^2|u|^2\bigr)\dd w
+ +\beta_q|\eta|^2+2a_q\Rea\bigl(u(0)^*\eta\bigr). \label{eq:form}
+\end{equation}
+The associated weak eigenvalue equations are
+\begin{align}
+ -(Nu')'+q^2Nu&=E\frac{u}{N}, \label{eq:weakbulk}\\
+ u'(0)&=a_q\eta, \label{eq:weakbc1}\\
+ \beta_q\eta+a_qu(0)&=E\eta. \label{eq:weakbc2}
+\end{align}
+Indeed, \eqref{eq:weakbc1}--\eqref{eq:weakbc2} imply
+\begin{equation}
+ (E-\beta_q)u'(0)=a_q^2u(0)=\frac{2kq^2}{3}u(0),
+\end{equation}
+which is exactly \eqref{eq:boundaryF}. Conversely, if a solution of \cref{eq:masterSL} and \cref{eq:masterBC} has $E\ne\beta_q$, setting $\eta=u'(0)/a_q$ gives \cref{eq:weakbc1} and \cref{eq:weakbc2}. If $E=\beta_q$, the non-ratio boundary condition forces $u(0)=0$. The corresponding Dirichlet radial operator has Rayleigh quotient
+\[
+\frac{\int_0^\infty N(|u'|^2+q^2|u|^2)\,\dd w}{\int_0^\infty |u|^2/N\,\dd w}>q^2,
+\]
+for every nonzero Dirichlet eigenfunction: in the $y$ coordinate its potential is $q^2e^{2ky}>q^2$ for $y>0$. It therefore cannot have the eigenvalue $E=\beta_q=q^2-k^2<q^2$. The exceptional case gives no nontrivial normalizable mode, and the augmented problem and the original scalar boundary problem are spectrally equivalent for $q>0$.
+
+In the coordinate $y=k^{-1}\ln N$, the bulk part of the Hilbert norm is $\int_0^\infty|u|^2\dd y$ and the bulk form is
+\begin{equation}
+ \int_0^\infty\left(|u_y|^2+q^2e^{2ky}|u|^2\right)\dd y. \label{eq:yform}
+\end{equation}
+For fixed $q>0$, the exponential potential is confining. The trace term at $y=0$ is form-bounded with respect to the one-dimensional Sobolev norm. Consequently, the form is closed and bounded below, and its associated self-adjoint operator has compact resolvent. In particular, its spectrum is discrete and the number of negative eigenvalues is the negative index of the quadratic form.
+
+\section{Exact count of negative eigenvalues}
+
+\subsection{The Dirichlet-to-Neumann coefficient}
+
+Let
+\begin{equation}
+ B_q[u]:=\int_0^\infty N\bigl(|u'|^2+q^2|u|^2\bigr)\dd w.
+\end{equation}
+For a fixed boundary value $u(0)=u_0$, the unique decaying minimizer of $B_q$ is
+\begin{equation}
+ u_D(w)=u_0\frac{K_0\!\left(\frac qkN(w)\right)}{K_0(q/k)}, \label{eq:Dirichletprofile}
+\end{equation}
+which solves $-(Nu_D')'+q^2Nu_D=0$. Its brane derivative is
+\begin{equation}
+ u_D'(0)=-q\frac{K_1(q/k)}{K_0(q/k)}u_0. \label{eq:Dirderiv}
+\end{equation}
+Multiplication of the radial equation by $u_D^*$ and integration by parts gives
+\begin{equation}
+ B_q[u_D]=-u_0^*u_D'(0)=G_q|u_0|^2,
+ \qquad G_q:=q\frac{K_1(q/k)}{K_0(q/k)}>0. \label{eq:G}
+\end{equation}
+For any other admissible $u$ with the same trace, write $u=u_D+v$ with $v(0)=0$. The cross term vanishes by the Euler--Lagrange equation for $u_D$, so
+\begin{equation}
+ B_q[u]=G_q|u_0|^2+B_q[v],\qquad B_q[v]\geq0, \label{eq:decomp}
+\end{equation}
+with equality in the second term only for $v=0$.
+
+\subsection{Reduction to a $2\times2$ matrix}
+
+Using \eqref{eq:decomp}, the form \eqref{eq:form} becomes
+\begin{equation}
+ \QF_q[u,\eta]=B_q[v]+
+ \begin{pmatrix}u_0^*&\eta^*\end{pmatrix}
+ M_q
+ \begin{pmatrix}u_0\\\eta\end{pmatrix},
+ \qquad
+ M_q=\begin{pmatrix}G_q&a_q\\a_q&q^2-k^2\end{pmatrix}. \label{eq:matrix}
+\end{equation}
+Since $G_q>0$, Sylvester's inertia theorem implies:
+\begin{itemize}[leftmargin=2em]
+ \item if $\det M_q<0$, the matrix has exactly one negative eigenvalue;
+ \item if $\det M_q>0$, the matrix is positive definite;
+ \item if $\det M_q=0$, the matrix is positive semidefinite with a one-dimensional kernel.
+\end{itemize}
+Because $B_q[v]$ is nonnegative and has no negative direction, the full quadratic form has exactly the same negative index as $M_q$. Therefore the entire scalar spectral problem has exactly one negative eigenvalue precisely when $\det M_q<0$.
+
+The determinant is
+\begin{align}
+ \det M_q&=G_q(q^2-k^2)-a_q^2\nonumber\\
+ &=k^3x^2\left[\left(x-\frac1x\right)\frac{K_1(x)}{K_0(x)}-\frac23\right],
+ \qquad x:=\frac qk. \label{eq:det}
+\end{align}
+Thus the sign of the spectral problem is determined by a single dimensionless function.
+
+\section{Uniqueness of the critical momentum}
+
+Define
+\begin{equation}
+ r(x):=\frac{K_1(x)}{K_0(x)},\qquad g(x):=\left(x-\frac1x\right)r(x),\qquad x>0. \label{eq:gr}
+\end{equation}
+For $0<x\leq1$, $g(x)\leq0$, so $g(x)-2/3<0$ and $\det M_q<0$. For $x>1$, the integral representation
+\begin{equation}
+ K_\nu(x)=\int_0^\infty e^{-x\cosh t}\cosh(\nu t)\,\dd t,\qquad x>0, \label{eq:Kint}
+\end{equation}
+shows that $K_1(x)>K_0(x)>0$, hence $r(x)>1$.
+
+The standard derivative identities $K_0'=-K_1$ and $K_1'=-K_0-K_1/x$ imply
+\begin{equation}
+ r'(x)=r(x)^2-1-\frac{r(x)}x. \label{eq:rprime}
+\end{equation}
+Differentiating $g$ and substituting \eqref{eq:rprime} gives
+\begin{equation}
+ g'(x)=\left(x-\frac1x\right)\bigl(r(x)^2-1\bigr)+\frac{2r(x)}{x^2}>0,
+ \qquad x>1. \label{eq:gprime}
+\end{equation}
+Moreover, $\lim_{x\downarrow1}g(x)=0$, while $r(x)>1$ gives $g(x)>x-1/x\to\infty$ as $x\to\infty$. Therefore there is exactly one $x_{\mathrm c}>1$ for which $g(x_{\mathrm c})=2/3$. This is precisely \eqref{eq:critical}.
+
+\begin{theorem}[Exact scalar Morse index]
+For the boundary spectral problem \cref{eq:masterSL} and \cref{eq:masterBC},
+\begin{equation}
+ \operatorname{ind}_{-}(\QF_q)=
+ \begin{cases}
+ 1,&0<q<kx_{\mathrm c},\\
+ 0,&q\geq kx_{\mathrm c},
+ \end{cases}
+ \label{eq:index}
+\end{equation}
+where $x_{\mathrm c}$ is the unique solution of \eqref{eq:critical}. At $q=kx_{\mathrm c}$ the form has a one-dimensional zero direction.
+\end{theorem}
+\begin{proof}
+The negative index of $\QF_q$ equals the negative index of $M_q$ by \cref{eq:matrix}. The sign of $\det M_q$ is the sign of $g(q/k)-2/3$ by \cref{eq:det}. For $q/k\leq1$, this sign is strictly negative. For $q/k>1$, $g$ is strictly increasing from $0$ to $+\infty$ by \cref{eq:gprime} and the limiting arguments above, so it crosses $2/3$ exactly once. The three cases in \eqref{eq:index} follow from the inertia of a real symmetric $2\times2$ matrix with positive upper-left entry $G_q$.
+\end{proof}
+
+\section{Numerical value and growth rates}
+
+The critical value was evaluated by solving
+\begin{equation}
+ f(x):=(x^2-1)\frac{K_1(x)}{K_0(x)}-\frac{2x}{3}=0. \label{eq:f}
+\end{equation}
+A high-precision calculation gives
+\begin{equation}
+ x_{\mathrm c}=1.2782806643175275882490663907797935707913043184006\ldots. \label{eq:rootnumber}
+\end{equation}
+For an independently reproducible sign bracket,
+\begin{align}
+ f(1.27828066431)&=-1.96808978461188\times10^{-11},\\
+ f(1.27828066432)&=+6.46412655605303\times10^{-12}.
+\end{align}
+The bracket and the monotonicity proof establish that the reported decimal approximation is the unique root to the quoted precision; the proof of uniqueness does not depend on numerical sampling. As an independent double-precision cross-check, SciPy 1.17.0 with Brent root finding on $[1,2]$ gives $x_{\mathrm c}=1.2782806643175277$ with residual $2.22\times10^{-16}$. The SciPy growth-rate roots agree with the 50-digit mpmath results in the displayed digits.
+
+For a tachyonic eigenvalue write $E=-\Gamma^2$, $\Gamma>0$. Then the decaying radial profile is proportional to $K_{\Gamma/k}(qN/k)$, and the exact growth-rate equation is
+\begin{equation}
+ 3q\frac{K'_{\Gamma/k}(q/k)}{K_{\Gamma/k}(q/k)}
+ \left(k^2-q^2-\Gamma^2\right)-2kq^2=0. \label{eq:gammaeq}
+\end{equation}
+Solving \eqref{eq:gammaeq} numerically for representative momenta gives:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$q/k$ & $\Gamma/k$ & Status\\
+\midrule
+$0.1$ & $0.998256891473487$ & growing scalar mode\\
+$0.5$ & $0.940496755396507$ & growing scalar mode\\
+$1.0$ & $0.655937204829332$ & growing scalar mode\\
+$1.2782806643175\ldots$ & $0$ & marginal mode\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values are illustrative numerical solutions of the eigenvalue equation, not additional ingredients in the theorem. The theorem establishes the existence and exact count of negative eigenvalues over the full continuum of nonzero $q$.
+
+\section{Physical interpretation and limits of the theorem}
+
+\subsection{Meaning of the negative eigenvalue}
+
+The mode time dependence is $e^{-i\omega t}$. If $E=\omega^2<0$, then $\omega=\pm i\Gamma$ and one of the two independent time dependences grows as $e^{\Gamma t}$. In this sense the mode is a classical tachyonic instability of the linearized background. It is not local superluminal propagation, and it does not by itself imply a closed causal curve.
+
+For $q>0$, the master amplitude $D=D_2$ is gauge invariant in the scalar decomposition described above. A normalizable eigenfunction with $D\not\equiv0$ therefore cannot be removed by a scalar coordinate transformation. For $E=-\Gamma^2$, its radial profile behaves as $K_{\Gamma/k}(qN/k)$ and decays exponentially as $w\to\infty$. Thus, once the master reduction is accepted, the unstable mode is both normalizable and gauge invariant.
+
+The theorem applies to every $q$ in the open interval $(0,q_{\mathrm c})$. An infinite planar brane admits arbitrarily small nonzero wave numbers, so the model has an unstable scalar sector. The exactly homogeneous sector $q=0$ is excluded: the gauge decomposition and the reduction divide by powers of $q$, and the $q=0$ sector has to be treated separately. A homogeneous displacement may represent a bulk translation or residual coordinate mode; its classification cannot be inferred by taking $q=0$ inside equations derived for $q>0$.
+
+\subsection{What this does not prove}
+
+The result is a scalar-sector spectral theorem, not a proof of the complete physical stability or inconsistency of every possible completion of the geometry. In particular:
+\begin{enumerate}[leftmargin=2em]
+ \item \textbf{No ghost theorem.} The Hilbert-space inner product in \eqref{eq:Hilbert} makes the mathematical boundary eigenproblem self-adjoint. It is not a substitute for deriving the covariant quadratic action, reducing the lapse/shift constraints, and computing the physical symplectic norm. No claim of ghost freedom is made.
+ \item \textbf{No nonlinear endpoint.} Linear growth establishes departure from the background within linear theory. It does not determine whether the nonlinear evolution saturates, changes the brane embedding, forms a horizon, or develops a singularity.
+ \item \textbf{No vector-sector result.} The theorem does not close the vector perturbation problem and therefore does not classify every polarization of the five-dimensional system.
+ \item \textbf{No UV completion.} Reproducing the background stress tensor with an effective canonical scalar does not explain the microscopic origin or quantum consistency of the source.
+ \item \textbf{No finite-size conclusion.} Compactification or finite spatial extent discretizes the allowed $q$ values. The instability criterion must then be applied to the actual spectrum and boundary conditions, not to a continuum approximation.
+ \item \textbf{No universality claim.} Adding brane-localized curvature, extra fields, bulk matter, a second brane, or a different matter equation of state changes the boundary problem. The theorem does not transfer to such modified models.
+\end{enumerate}
+
+\section{Relation to previous work and novelty status}
+
+Bulk shortcuts in braneworld geometries were established as a research topic well before the present project. Chung and Freese showed that bulk null geodesics can connect brane points faster than signals restricted to the brane \cite{ChungFreese2000}. Ishihara analyzed the causal structure of brane universes with respect to bulk null geodesics \cite{Ishihara2001}, and Caldwell and Langlois quantified fifth-dimensional shortcuts in an anti-de Sitter braneworld setting \cite{CaldwellLanglois2001}. The present manuscript does not claim the shortcut mechanism itself as new.
+
+Gauge-invariant perturbation methods for brane-world boundaries, including the derivation of bulk master equations and junction-induced boundary conditions, were developed by Kodama, Ishibashi, and Seto \cite{KodamaIshibashiSeto2000}. Scalar and gravitational instabilities have also been studied in other brane constructions, including the Randall--Sundrum setting \cite{BoehmDurrervandenBruck2001}. Those results establish important context, but they are not the same background or matter source as \eqref{eq:background}--\eqref{eq:braneaction}.
+
+A preliminary search of the literature did not identify the precise threshold equation \eqref{eq:critical} for this exact Rindler-brane source. That is not evidence that the result is novel. A publication-level novelty assessment requires systematic searches of INSPIRE, arXiv, journal databases, citation trails, and relevant thesis literature, followed by comparison of the exact background, source, gauge-invariant master variable, and boundary condition. The manuscript therefore makes no priority or originality claim.
+
+\section{Verification checklist before submission}
+
+The following are not cosmetic edits; they are the remaining scientific acceptance tests.
+\begin{enumerate}[leftmargin=2em]
+ \item \textbf{Independent field-equation audit.} Recompute all nonzero components of $\delta R_{AB}$ from \eqref{eq:pertmetric}, with a fully documented gauge transformation and residual-gauge analysis. Verify that \eqref{eq:bulk1}--\eqref{eq:bulk3} are a complete independent set for $q>0$.
+ \item \textbf{Independent junction audit.} Re-derive every component of the linearized trace-reversed Israel equation from \eqref{eq:israel}, including the $tt$, $ti$, spatial trace, and spatial traceless equations, keeping the normal orientation and $Z_2$ factor explicit.
+ \item \textbf{Brane scalar equation.} Vary the brane action to first order and verify explicitly that its equation is redundant after imposing the bulk constraints and all Israel conditions, or include it as an independent boundary equation if it is not.
+ \item \textbf{Action and norm.} Derive the complete quadratic action, integrate out nondynamical variables without changing the constraint structure, and calculate the covariant symplectic norm. This is necessary to decide whether the physical scalar has a ghost in addition to the tachyonic instability.
+ \item \textbf{Exceptional modes.} Analyze $q=0$ separately and check the status of any translation/Goldstone mode. Also check possible degeneracies at zeros of the Bessel denominator using the non-ratio boundary condition \eqref{eq:boundaryF}.
+ \item \textbf{Numerical reproducibility.} The threshold and three sample growth rates have been cross-checked independently with mpmath and SciPy 1.17.0. Archive the accompanying script, dependency versions, and logs with any public release.
+ \item \textbf{Literature and scope.} Complete a systematic novelty search and state the result narrowly. A scalar instability of this exact model is a candidate contribution; it is not a new discovery of bulk shortcuts or of brane perturbation theory.
+\end{enumerate}
+
+\section{Conclusion}
+
+For the explicitly stated scalar master boundary-value problem, the instability threshold is not merely suggested by a numerical plot. It follows from a self-adjoint formulation and an exact reduction of the quadratic form to a $2\times2$ matrix. The determinant of this matrix has one and only one zero, giving
+\[
+ \boxed{\frac{q_{\mathrm c}}{k}=1.27828066431752758824906639077979\ldots}.
+\]
+Below this threshold, and for every nonzero momentum, the reduced scalar problem has exactly one negative eigenvalue. Above it, the reduced scalar problem has no negative eigenvalue. This gives a mathematically sharp candidate instability result for the Rindler-brane construction.
+
+The responsible scientific conclusion is nevertheless conditional: the mathematics after the scalar boundary problem is established is rigorous, but the complete covariant derivation of that boundary problem, its physical symplectic norm, and the novelty assessment remain to be independently certified. Until those tests are complete, this document should be treated as a technical draft for audit, not as a finished journal submission or an established new discovery.
+
+\appendix
+\section{Reproducible numerical calculation}
+
+The following short Python program reproduces the critical root and the sample growth rates using `mpmath`. The eigenvalue equation has been written in dimensionless variables $x=q/k$ and $\gamma=\Gamma/k$.
+\begin{verbatim}
+import mpmath as mp
+mp.mp.dps = 50
+
+f = lambda x: (x*x - 1)*mp.besselk(1, x)/mp.besselk(0, x) - 2*x/3
+xc = mp.findroot(f, (mp.mpf('1.2'), mp.mpf('1.4')))
+print('xc =', mp.nstr(xc, 45))
+
+for x in map(mp.mpf, ['0.1', '0.5', '1.0']):
+    def growth_eq(gamma):
+        order = gamma
+        R = x * mp.diff(lambda z: mp.besselk(order, z), x)
+        R /= mp.besselk(order, x)
+        return 3*R*(1 - x*x - gamma*gamma) - 2*x*x
+    gamma = mp.findroot(growth_eq, (mp.mpf('0.2'), mp.mpf('0.99')))
+    print('q/k =', x, 'Gamma/k =', mp.nstr(gamma, 18))
+\end{verbatim}
+
+\section{Bibliographic references}
+\begin{thebibliography}{99}
+\bibitem{KodamaIshibashiSeto2000}
+H. Kodama, A. Ishibashi, and O. Seto,
+``Brane world cosmology: Gauge-invariant formalism for perturbation,''
+\emph{Phys. Rev. D} \textbf{62}, 064022 (2000),
+\href{https://doi.org/10.1103/PhysRevD.62.064022}{doi:10.1103/PhysRevD.62.064022},
+arXiv:hep-th/0004160.
+
+\bibitem{ChungFreese2000}
+D. J. H. Chung and K. Freese,
+``Can geodesics in extra dimensions solve the cosmological horizon problem?''
+\emph{Phys. Rev. D} \textbf{62}, 063513 (2000),
+\href{https://doi.org/10.1103/PhysRevD.62.063513}{doi:10.1103/PhysRevD.62.063513}.
+
+\bibitem{Ishihara2001}
+H. Ishihara,
+``Causality of the brane universe,''
+\emph{Phys. Rev. Lett.} \textbf{86}, 381--384 (2001),
+\href{https://doi.org/10.1103/PhysRevLett.86.381}{doi:10.1103/PhysRevLett.86.381},
+arXiv:gr-qc/0007070.
+
+\bibitem{CaldwellLanglois2001}
+R. R. Caldwell and D. Langlois,
+``Shortcuts in the fifth dimension,''
+\emph{Phys. Lett. B} \textbf{511}, 129--135 (2001),
+\href{https://doi.org/10.1016/S0370-2693(01)00631-1}{doi:10.1016/S0370-2693(01)00631-1},
+arXiv:gr-qc/0103070.
+
+\bibitem{BoehmDurrervandenBruck2001}
+T. Boehm, R. Durrer, and C. van de Bruck,
+``Dynamical instabilities of the Randall--Sundrum model,''
+\emph{Phys. Rev. D} \textbf{64}, 063504 (2001),
+\href{https://doi.org/10.1103/PhysRevD.64.063504}{doi:10.1103/PhysRevD.64.063504},
+arXiv:hep-th/0102144.
+\end{thebibliography}
+
+\end{document}
