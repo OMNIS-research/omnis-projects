@@ -76,7 +76,7 @@ Participation
 
 New contributors can start with the [beginner-friendly first contribution tasks](https://github.com/OMNIS-research/omnis-projects/issues/5). Choose one task, state your intended output and methods in the issue, and keep project coordination in public GitHub channels. For new work, use the repository's **Research proposal** issue template; for a focused question or bounded task, use **Research question or task**. Anyone interested in contributing can explore project documentation and participate through appropriate GitHub issues and pull requests.
 
-Read the "OMNIS contribution guidelines" (https://github.com/omnis-research/omnis-core/blob/main/CONTRIBUTING.md) before submitting work.
+Read the [OMNIS contribution guidelines](https://github.com/OMNIS-research/omnis-core/blob/main/CONTRIBUTING.md) before submitting work.
 
 Integrity
 
