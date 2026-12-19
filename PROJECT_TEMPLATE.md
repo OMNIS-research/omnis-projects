@@ -4,7 +4,7 @@ OMNIS — Research Project Template
 
 1. Project Identification
 
-Project ID: OMNIS-001
+Project ID: [Assigned by maintainers]
 
 Project title:
 
