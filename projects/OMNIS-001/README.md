@@ -117,4 +117,4 @@ Completion does not necessarily require confirming the original candidate result
 
 ---
 
-OMNIS — One pursuit. Many disciplines. Shared progress.￼Enter
+OMNIS — One pursuit. Many disciplines. Shared progress.
