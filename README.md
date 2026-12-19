@@ -61,6 +61,17 @@ Projects may use the following statuses:
 
 A project's status indicates its progress, not the validity of its conclusions.
 
+## Current Research Project
+
+**[OMNIS-001 — Independent Audit of Scalar Perturbative Stability in a Five-Dimensional Rindler–Brane Model](projects/OMNIS-001/README.md)**
+
+Status: Proposed; background reconstruction and independent mathematical checks are in progress. The candidate spectral condition is under audit and is not presented as a validated physical instability.
+
+Current work:
+- [Reconstruct and verify the background model](https://github.com/OMNIS-research/omnis-projects/issues/1).
+- [Derive the linearised bulk field equations](https://github.com/OMNIS-research/omnis-projects/issues/2).
+- [Independently audit the candidate Bessel spectral equation](https://github.com/OMNIS-research/omnis-projects/issues/3).
+
 Participation
 
 New contributors can start with the [beginner-friendly first contribution tasks](https://github.com/OMNIS-research/omnis-projects/issues/5). Choose one task, state your intended output and methods in the issue, and keep project coordination in public GitHub channels. For new work, use the repository's **Research proposal** issue template; for a focused question or bounded task, use **Research question or task**. Anyone interested in contributing can explore project documentation and participate through appropriate GitHub issues and pull requests.
