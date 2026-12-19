@@ -1,2 +1,78 @@
-# omnis-projects
-Research initiatives, project proposals, collaborative investigations and documented outcomes of OMNIS.
+OMNIS — Research Projects
+
+An open space for interdisciplinary investigation.
+
+This repository coordinates research initiatives, project proposals and collaborative investigations conducted under OMNIS.
+
+Our objective is to turn questions into structured investigations and investigations into documented, critically examined outputs.
+
+Research Areas
+
+OMNIS welcomes projects across:
+
+- Physics and Cosmology
+- Mathematics and Logic
+- Biology and Life Sciences
+- Artificial Intelligence and Engineering
+- Philosophy and Cognitive Science
+- Society and Civilization
+- Interdisciplinary Research
+
+These categories are not restrictive. Projects connecting multiple fields are particularly welcome.
+
+Project Lifecycle
+
+Projects should follow a transparent process:
+
+1. Proposal — Define a question, objective or problem.
+2. Evaluation — Examine relevance, feasibility, existing literature and ethical considerations.
+3. Planning — Establish methodology, tasks and expected outputs.
+4. Investigation — Conduct research, analysis, modelling or development.
+5. Verification — Examine calculations, evidence, assumptions and results.
+6. Documentation — Record methods, findings and limitations.
+7. Publication — Make appropriate outputs publicly accessible.
+
+Not every project will reach a successful conclusion. Inconclusive and negative results should also be documented honestly.
+
+Project Standards
+
+Every substantial project should document:
+
+- Research question and objectives.
+- Background and existing literature.
+- Definitions and assumptions.
+- Methodology.
+- Evidence, data or computational resources.
+- Results and analysis.
+- Limitations and uncertainties.
+- References and contributor attribution.
+
+Project Status
+
+Projects may use the following statuses:
+
+- Proposed
+- Under Review
+- Approved
+- Active
+- On Hold
+- Completed
+- Archived
+
+A project's status indicates its progress, not the validity of its conclusions.
+
+Participation
+
+Anyone interested in contributing can explore project documentation and participate through appropriate GitHub issues and pull requests.
+
+Read the "OMNIS contribution guidelines" (https://github.com/omnis-research/omnis-core/blob/main/CONTRIBUTING.md) before submitting work.
+
+Integrity
+
+OMNIS does not present unverified hypotheses as discoveries, internal reviews as formal peer review, or theoretical speculation as established scientific knowledge.
+
+All conclusions remain open to examination.
+
+---
+
+Research begins with a question. Progress requires disciplined investigation.￼Enter
