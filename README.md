@@ -86,4 +86,4 @@ All conclusions remain open to examination.
 
 ---
 
-Research begins with a question. Progress requires disciplined investigation.￼Enter
+Research begins with a question. Progress requires disciplined investigation.
