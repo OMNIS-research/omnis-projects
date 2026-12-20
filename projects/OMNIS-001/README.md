@@ -1,13 +1,13 @@
-OMNIS-001
+# OMNIS-001
 
-Independent Audit of Scalar Perturbative Stability in a Five-Dimensional Rindler–Brane Model
+**Independent Audit of Scalar Perturbative Stability in a Five-Dimensional Rindler–Brane Model**
 
-Project status: Proposed
-Research domain: Theoretical Physics
-Project type: Mathematical and theoretical investigation
-Project identifier: OMNIS-001
+- **Project status:** Proposed
+- **Research domain:** Theoretical Physics
+- **Project type:** Mathematical and theoretical investigation
+- **Project identifier:** OMNIS-001
 
-1. Abstract
+## 1. Abstract
 
 This project investigates the perturbative stability of a five-dimensional Rindler–brane model containing a canonical brane scalar source.
 
@@ -19,29 +19,29 @@ The investigation will determine whether the proposed instability survives a con
 
 No candidate result will be treated as established until the relevant mathematical and physical requirements have been independently satisfied.
 
-2. Central Research Question
+## 2. Central Research Question
 
 Does the five-dimensional Rindler–brane configuration possess a genuine physical scalar instability when the complete coupled Einstein–brane perturbation system is treated consistently?
 
-3. Candidate Mathematical Result
+## 3. Candidate Mathematical Result
 
 An earlier calculation identified the condition
 
-[
+$$
 (x_c^2-1)\frac{K_1(x_c)}{K_0(x_c)}
 =\frac{2x_c}{3},
 \qquad x_c=\frac{q_c}{k}.
-]
+$$
 
 The reported numerical candidate is
 
-[
+$$
 x_c\approx1.2782806643175276.
-]
+$$
 
-This value is a result to be independently verified, not an assumed conclusion.
+This value is a result to be independently verified, not an assumed conclusion. Numerical reproduction of this scalar equation does not by itself establish that the equation follows from the complete physical model or that its root represents a physical instability.
 
-4. Primary Objectives
+## 4. Primary Objectives
 
 1. Reconstruct the background geometry and brane configuration.
 2. Derive the complete linearised bulk Einstein equations.
@@ -51,10 +51,10 @@ This value is a result to be independently verified, not an assumed conclusion.
 6. Investigate the existence and uniqueness of negative modes.
 7. Derive the reduced quadratic action.
 8. Examine the perturbation norm and possible ghost degrees of freedom.
-9. Investigate limiting cases, particularly (q=0).
+9. Investigate limiting cases, particularly the limit $q\to0$.
 10. Compare the mathematical conclusions with established literature.
 
-5. Methodology
+## 5. Methodology
 
 The investigation will use:
 
@@ -67,7 +67,7 @@ The investigation will use:
 
 Every calculation must identify its assumptions and conventions.
 
-6. Verification Requirements
+## 6. Verification Requirements
 
 A satisfactory result must establish:
 
@@ -81,7 +81,7 @@ A satisfactory result must establish:
 
 A reduced spectral calculation alone is insufficient to establish the physical stability of the complete model.
 
-7. Known Open Problems
+## 7. Known Open Problems
 
 The following questions remain open:
 
@@ -89,10 +89,10 @@ The following questions remain open:
 - Are the boundary conditions physically and mathematically consistent?
 - Does the reduced action have a healthy kinetic structure?
 - Are there additional unstable or ghost degrees of freedom?
-- What is the correct behaviour at (q=0)?
+- What is the correct behaviour in the limit $q\to0$?
 - Is the candidate result novel relative to existing literature?
 
-8. Expected Deliverables
+## 8. Expected Deliverables
 
 1. A documented derivation of the background and perturbation equations.
 2. A mathematical audit of the candidate spectral condition.
@@ -101,7 +101,7 @@ The following questions remain open:
 5. An independent review report.
 6. A final technical report describing confirmed results, unresolved issues and limitations.
 
-9. Research Integrity
+## 9. Research Integrity
 
 The investigation must not assume that the initial candidate result is correct.
 
@@ -109,7 +109,11 @@ Contradictory calculations, failed approaches and negative results must be docum
 
 AI-generated derivations and numerical outputs must be independently checked. No AI output will count as independent scientific verification.
 
-10. Project Completion Criteria
+## 10. Reproducibility
+
+Numerical work should follow the [OMNIS-001 reproducibility guide](reproducibility/README.md). Record the computational environment, exact equations implemented, numerical method, tolerances, residual checks and limitations. Do not add a numerical result to the project's conclusions without a traceable calculation and appropriate independent checks.
+
+## 11. Project Completion Criteria
 
 The project will be considered complete when its principal claims have been independently examined, its methodology is documented, and its conclusions accurately reflect the available mathematical and physical evidence.
 

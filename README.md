@@ -6,7 +6,7 @@ This repository coordinates research initiatives, project proposals and collabor
 
 Our objective is to turn questions into structured investigations and investigations into documented, critically examined outputs.
 
-Research Areas
+## Research Areas
 
 OMNIS welcomes projects across:
 
@@ -20,7 +20,7 @@ OMNIS welcomes projects across:
 
 These categories are not restrictive. Projects connecting multiple fields are particularly welcome.
 
-Project Lifecycle
+## Project Lifecycle
 
 Projects should follow a transparent process:
 
@@ -34,7 +34,7 @@ Projects should follow a transparent process:
 
 Not every project will reach a successful conclusion. Inconclusive and negative results should also be documented honestly.
 
-Project Standards
+## Project Standards
 
 Every substantial project should document:
 
@@ -47,7 +47,7 @@ Every substantial project should document:
 - Limitations and uncertainties.
 - References and contributor attribution.
 
-Project Status
+## Project Status
 
 Projects may use the following statuses:
 
@@ -60,6 +60,19 @@ Projects may use the following statuses:
 - Archived
 
 A project's status indicates its progress, not the validity of its conclusions.
+
+### Evidence and claim status
+
+Progress labels and evidence labels are different. Where a project makes substantive claims, describe their evidential state explicitly. Suggested labels:
+
+- **Unverified hypothesis** — A proposed claim that has not yet been adequately tested.
+- **Derived, not independently checked** — A derivation exists but has not received a separate technical check.
+- **Numerically reproduced** — A numerical result has been reproduced with documented methods; this alone does not establish the physical interpretation.
+- **Mathematically verified under stated assumptions** — The mathematical result has been checked within explicitly listed assumptions and definitions.
+- **Independently reviewed** — A suitably qualified reviewer has examined the stated material; identify the scope of the review.
+- **Physically supported under stated assumptions** — The physical interpretation is supported by the model and evidence described; list remaining limitations.
+
+Do not use these labels as automatic milestones. A claim may move backwards when an error, missing assumption or contradictory result is found. State exactly what was checked and what was not.
 
 ## Current Research Project
 
@@ -78,7 +91,7 @@ New contributors can start with the [beginner-friendly first contribution tasks]
 
 Read the [OMNIS contribution guidelines](https://github.com/OMNIS-research/omnis-core/blob/main/CONTRIBUTING.md) before submitting work.
 
-Integrity
+## Integrity
 
 OMNIS does not present unverified hypotheses as discoveries, internal reviews as formal peer review, or theoretical speculation as established scientific knowledge.
 
